@@ -1,7 +1,8 @@
 [gd_scene format=4 uid="uid://c6ok24tav2bfw"]
 
+[ext_resource type="Script" uid="uid://43x2nkrif5rc" path="res://Main.gd" id="1_fos0i"]
 [ext_resource type="Texture2D" uid="uid://cyxavd3luk28c" path="res://images/map.png" id="1_glv2v"]
-[ext_resource type="Texture2D" uid="uid://ce5ncaljw53hs" path="res://images/dog.png" id="2_r0du0"]
+[ext_resource type="PackedScene" uid="uid://vplv8xov1rry" path="res://scenes/Dog.tscn" id="2_cm0pq"]
 [ext_resource type="Texture2D" uid="uid://gqp3t5p41bdh" path="res://images/evaluation_area.png" id="2_uu6xs"]
 [ext_resource type="Texture2D" uid="uid://cemij20qbyh67" path="res://images/selector.png" id="4_cm0pq"]
 
@@ -163,44 +164,18 @@ texture_region_size = Vector2i(80, 80)
 tile_size = Vector2i(80, 80)
 sources/0 = SubResource("TileSetAtlasSource_uu6xs")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_cm0pq"]
-atlas = ExtResource("2_r0du0")
-region = Rect2(0, 0, 80, 80)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fos0i"]
-atlas = ExtResource("2_r0du0")
-region = Rect2(0, 80, 80, 80)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_r0du0"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cm0pq")
-}],
-"loop": true,
-"name": &"default",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fos0i")
-}],
-"loop": true,
-"name": &"swimming",
-"speed": 5.0
-}]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fos0i"]
+size = Vector2(1200, 240)
 
 [node name="Main" type="Node2D" unique_id=280415773]
+script = ExtResource("1_fos0i")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=837132539]
 tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAAAAAEAAAABAAAAAAAAAAIAAAABAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAEAAAAAAAUAAAAAAAEAAAAAAAYAAAAAAAEAAAAAAAcAAAAAAAIAAAAAAAgAAAABAAAAAAABAAAAAAABAAAAAAABAAEAAAABAAAAAAABAAIAAAABAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAEAAAABAAUAAAAAAAEAAAABAAYAAAAAAAEAAAABAAcAAAAAAAIAAAABAAgAAAABAAAAAAACAAAAAAABAAAAAAACAAEAAAABAAAAAAACAAIAAAABAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAEAAAACAAUAAAAAAAEAAAACAAYAAAAAAAEAAAACAAcAAAAAAAIAAAACAAgAAAABAAAAAAADAAAAAAABAAAAAAADAAEAAAABAAAAAAADAAIAAAABAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAEAAAADAAUAAAAAAAEAAAADAAYAAAAAAAEAAAADAAcAAAAAAAIAAAADAAgAAAABAAAAAAAEAAAAAAABAAAAAAAEAAEAAAABAAAAAAAEAAIAAAABAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAEAAAAEAAUAAAAAAAEAAAAEAAYAAAAAAAEAAAAEAAcAAAAAAAIAAAAEAAgAAAABAAAAAAAFAAAAAAABAAAAAAAFAAEAAAABAAAAAAAFAAIAAAABAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAEAAAAFAAUAAAAAAAEAAAAFAAYAAAAAAAEAAAAFAAcAAAAAAAIAAAAFAAgAAAABAAAAAAAGAAAAAAABAAAAAAAGAAEAAAABAAAAAAAGAAIAAAABAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAEAAAAGAAUAAAAAAAEAAAAGAAYAAAAAAAEAAAAGAAcAAAAAAAIAAAAGAAgAAAABAAAAAAAHAAAAAAABAAAAAAAHAAEAAAABAAAAAAAHAAIAAAABAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAEAAAAHAAUAAAAAAAEAAAAHAAYAAAAAAAEAAAAHAAcAAAAAAAIAAAAHAAgAAAABAAAAAAAIAAAAAAABAAAAAAAIAAEAAAABAAAAAAAIAAIAAAABAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAEAAAAIAAUAAAAAAAEAAAAIAAYAAAAAAAEAAAAIAAcAAAAAAAIAAAAIAAgAAAABAAAAAAAJAAAAAAABAAAAAAAJAAEAAAABAAAAAAAJAAIAAAABAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAEAAAAJAAUAAAAAAAEAAAAJAAYAAAAAAAEAAAAJAAcAAAAAAAIAAAAJAAgAAAABAAAAAAAKAAAAAAABAAAAAAAKAAEAAAABAAAAAAAKAAIAAAABAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAEAAAAKAAUAAAAAAAEAAAAKAAYAAAAAAAEAAAAKAAcAAAAAAAIAAAAKAAgAAAABAAAAAAALAAAAAAABAAAAAAALAAEAAAABAAAAAAALAAIAAAABAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAEAAAALAAUAAAAAAAEAAAALAAYAAAAAAAEAAAALAAcAAAAAAAIAAAALAAgAAAABAAAAAAAMAAAAAAABAAAAAAAMAAEAAAABAAAAAAAMAAIAAAABAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAEAAAAMAAUAAAAAAAEAAAAMAAYAAAAAAAEAAAAMAAcAAAAAAAIAAAAMAAgAAAABAAAAAAANAAAAAAABAAAAAAANAAEAAAABAAAAAAANAAIAAAABAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAEAAAANAAUAAAAAAAEAAAANAAYAAAAAAAEAAAANAAcAAAAAAAIAAAANAAgAAAABAAAAAAAOAAAAAAABAAAAAAAOAAEAAAABAAAAAAAOAAIAAAABAAAAAAAOAAMAAAAAAAAAAAAOAAQAAAAAAAEAAAAOAAUAAAAAAAEAAAAOAAYAAAAAAAEAAAAOAAcAAAAAAAIAAAAOAAgAAAABAAAAAAA=")
 tile_set = SubResource("TileSet_r0du0")
 
-[node name="Dog" type="Node2D" parent="." unique_id=1859893053]
+[node name="Dog" parent="." unique_id=123380213 instance=ExtResource("2_cm0pq")]
 position = Vector2(160, 160)
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Dog" unique_id=1544513130]
-sprite_frames = SubResource("SpriteFrames_r0du0")
 
 [node name="EvaluationArea" type="Node2D" parent="." unique_id=476605292]
 position = Vector2(-16, 0)
@@ -209,8 +184,19 @@ position = Vector2(-16, 0)
 position = Vector2(1056, 440)
 texture = ExtResource("2_uu6xs")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=1975844233]
+[node name="Selector" type="Node2D" parent="." unique_id=1975844233]
+visible = false
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=610646894]
-position = Vector2(864, 416)
+[node name="Sprite2D" type="Sprite2D" parent="Selector" unique_id=610646894]
 texture = ExtResource("4_cm0pq")
+
+[node name="River" type="Area2D" parent="." unique_id=1936335490]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="River" unique_id=577908493]
+position = Vector2(600, 440)
+shape = SubResource("RectangleShape2D_fos0i")
+
+[connection signal="selected" from="Dog" to="." method="_on_dog_selected"]
+[connection signal="input_event" from="River" to="." method="_on_river_input_event"]
+[connection signal="mouse_entered" from="River" to="." method="_on_river_mouse_entered"]
+[connection signal="mouse_exited" from="River" to="." method="_on_river_mouse_exited"]

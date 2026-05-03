@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://vplv8xov1rry"]
+
+[ext_resource type="Texture2D" uid="uid://ce5ncaljw53hs" path="res://images/dog.png" id="1_ae7rm"]
+[ext_resource type="Script" uid="uid://cm1vpmq1pcu4" path="res://scenes/Dog.gd" id="1_p7w5p"]
+[ext_resource type="Texture2D" uid="uid://cemij20qbyh67" path="res://images/selector.png" id="3_5ycva"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cm0pq"]
+atlas = ExtResource("1_ae7rm")
+region = Rect2(0, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fos0i"]
+atlas = ExtResource("1_ae7rm")
+region = Rect2(0, 80, 80, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r0du0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cm0pq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fos0i")
+}],
+"loop": true,
+"name": &"swimming",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ae7rm"]
+size = Vector2(70, 60)
+
+[node name="Dog" type="Node2D" unique_id=123380213]
+script = ExtResource("1_p7w5p")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=763123726]
+sprite_frames = SubResource("SpriteFrames_r0du0")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1497979361]
+input_pickable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1048815444]
+shape = SubResource("RectangleShape2D_ae7rm")
+
+[node name="Selector" type="Sprite2D" parent="." unique_id=1082055080]
+visible = false
+texture = ExtResource("3_5ycva")
+
+[connection signal="input_event" from="CharacterBody2D" to="." method="_on_character_body_2d_input_event"]
